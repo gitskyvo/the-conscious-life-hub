@@ -2,6 +2,7 @@ import { Button } from "@/components/ui/button";
 import { Gift, Calendar, Sparkles, UserCheck, ArrowRight } from "lucide-react";
 import consciousClubCard from "@/assets/conscious-club-card.jpg";
 import hexPattern from "@/assets/hex-pattern.png";
+import { useFormModal } from "@/components/forms/FormModalContext";
 
 const perks = [
   {
@@ -27,9 +28,7 @@ const perks = [
 ];
 
 const ConsciousClubSection = () => {
-  const scrollToEarlyAccess = () => {
-    document.getElementById("early-access")?.scrollIntoView({ behavior: "smooth" });
-  };
+  const { openEarlyAccess } = useFormModal();
 
   return (
     <section id="conscious-club" className="py-16 md:py-20 bg-[#FAFBF8] relative overflow-hidden overflow-x-clip w-full">
@@ -111,7 +110,7 @@ const ConsciousClubSection = () => {
 
               <div className="pt-4 w-full">
                 <Button
-                  onClick={scrollToEarlyAccess}
+                  onClick={openEarlyAccess}
                   className="bg-forest hover:bg-forest/90 text-white font-semibold shadow-elevated border border-lime/30 group w-full sm:w-auto h-auto min-h-12 py-3.5 sm:py-4 px-5 sm:px-10 text-sm sm:text-base md:text-lg whitespace-normal sm:whitespace-nowrap text-center justify-center leading-snug rounded-xl transition-all hover:-translate-y-0.5"
                 >
                   <span>Get Early Access to Conscious Club</span>

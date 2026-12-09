@@ -2,6 +2,7 @@ import { MapPin, ArrowRight } from "lucide-react";
 import storefrontNagpur from "@/assets/storefront-nagpur.jpg";
 import hexPattern from "@/assets/hex-pattern.png";
 import { Button } from "@/components/ui/button";
+import { useFormModal } from "@/components/forms/FormModalContext";
 
 const cityList = [
   {
@@ -22,9 +23,7 @@ const cityList = [
 ];
 
 const ComingToYourCitySection = () => {
-  const scrollToEarlyAccess = () => {
-    document.getElementById("early-access")?.scrollIntoView({ behavior: "smooth" });
-  };
+  const { openEarlyAccess } = useFormModal();
 
   return (
     <section id="locations" className="py-20 md:py-24 bg-white relative overflow-hidden">
@@ -117,7 +116,7 @@ const ComingToYourCitySection = () => {
 
                 <Button
                   size="lg"
-                  onClick={scrollToEarlyAccess}
+                  onClick={openEarlyAccess}
                   className="bg-forest hover:bg-forest/90 text-white font-semibold shadow-md border border-lime/30 group flex-shrink-0"
                 >
                   Join the Waitlist

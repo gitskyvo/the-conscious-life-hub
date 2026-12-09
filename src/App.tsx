@@ -7,6 +7,7 @@ import Index from "./pages/Index";
 import Franchise from "./pages/Franchise";
 import NotFound from "./pages/NotFound";
 import ScrollToHash from "./components/ScrollToHash";
+import { FormModalProvider } from "./components/forms/FormModalContext";
 
 const queryClient = new QueryClient();
 
@@ -16,13 +17,15 @@ const App = () => (
       <Toaster />
       <Sonner />
       <BrowserRouter>
-         <ScrollToHash /> 
-        <Routes>
-          <Route path="/" element={<Index />} />
-          <Route path="/franchise" element={<Franchise />} />
-          {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
-          <Route path="*" element={<NotFound />} />
-        </Routes>
+        <FormModalProvider>
+          <ScrollToHash />
+          <Routes>
+            <Route path="/" element={<Index />} />
+            <Route path="/franchise" element={<Franchise />} />
+            {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </FormModalProvider>
       </BrowserRouter>
     </TooltipProvider>
   </QueryClientProvider>

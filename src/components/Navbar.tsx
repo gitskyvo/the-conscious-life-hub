@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Menu, X } from "lucide-react";
+import tclLogo from "@/assets/TCL_Final_Logo.png";
 
 const navLinks = [
   { label: "Why TCL", href: "/#why-matters" },
@@ -74,6 +75,8 @@ const Navbar = () => {
   /* --------------------------- NAVBAR CLASSES ---------------------------- */
   // Keep background/blur on a sibling -z-10 layer instead of <nav> itself so <nav>
   // never becomes a CSS Backdrop Root that cancels backdrop-blur on the mobile drawer.
+  const useDarkDesktopContent = isScrolled || location.pathname !== "/";
+
   const navBackdropClasses = isMobileMenuOpen
     ? "bg-deep/80 backdrop-blur-xl border-b border-white/15 shadow-elevated md:border-transparent" +
       (isScrolled ? " md:bg-background/95 md:backdrop-blur-md md:shadow-soft" : " md:bg-transparent md:backdrop-blur-none md:shadow-none")
@@ -98,29 +101,24 @@ const Navbar = () => {
           <Link
             to="/"
             onClick={() => window.scrollTo(0, 0)}
-            className="flex items-center gap-2"
+            className="flex items-center"
           >
             <img
-              src="https://setmycart.blob.core.windows.net/smcstage//12-27-2025/678db332160d47b4ad3aa6811d91aac2/WhatsApp_Image_2025-12-27_at_12.21.44_PM-removebg-preview.png"
+              src={tclLogo}
               alt="The Conscious Life"
-              className="h-10 w-10"
-            />
-            <span
-              className={`hidden sm:block font-display text-lg transition-colors duration-300 ${
-                isScrolled
-                  ? "text-white md:text-foreground"
-                  : "text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.6)]"
+              className={`h-11 sm:h-12 md:h-14 w-auto object-contain translate-y-0.5 transition-all duration-300 ${
+                useDarkDesktopContent
+                  ? "drop-shadow-[0_1px_2px_rgba(0,0,0,0.45)] md:brightness-0 md:drop-shadow-none"
+                  : "drop-shadow-[0_1px_2px_rgba(0,0,0,0.45)]"
               }`}
-            >
-              The Conscious Life
-            </span>
+            />
           </Link>
 
           {/* DESKTOP NAV */}
           <div className="hidden md:flex items-center gap-8">
             {navLinks.map((link) => {
               const linkClasses = `text-sm font-medium transition-colors duration-300 ${
-                isScrolled
+                useDarkDesktopContent
                   ? "text-muted-foreground hover:text-foreground"
                   : "text-white/90 hover:text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.6)]"
               }`;

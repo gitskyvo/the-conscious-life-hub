@@ -1,5 +1,6 @@
 import { TrendingUp, Eye, Sparkles, Rocket, ArrowRight } from "lucide-react";
 import whyTclGranola from "@/assets/why-tcl-granola.jpg";
+import expertEvent from "@/assets/expert-event.jpg";
 import hexPattern from "@/assets/hex-pattern.png";
 
 const stats = [
@@ -157,10 +158,21 @@ const WhyMattersSection = () => {
           </div>
 
           {/* Model Note */}
-          <div className="mt-12 text-center">
+          {/* <div className="mt-12 text-center">
             <div className="inline-flex items-center gap-3 px-6 py-3 rounded-full bg-sage border border-forest/20 text-deep text-sm font-medium">
               <span className="w-2.5 h-2.5 rounded-full bg-lime animate-pulse" />
               <span>Aligned Growth: Monthly participation + per-sale revenue. No dead inventory risk.</span>
+            </div>
+          </div> */}
+
+          {/* Conscious Conversations Community Showcase Image */}
+          <div className="mt-12 md:mt-14">
+            <div className="relative rounded-3xl overflow-hidden shadow-elevated border border-forest/15 bg-white group">
+              <img
+                src={expertEvent}
+                alt="Conscious Conversations community event and interactive brand showcase at The Conscious Life store"
+                className="w-full h-auto block object-cover transition-transform duration-700 group-hover:scale-[1.02]"
+              />
             </div>
           </div>
         </div>

@@ -8,8 +8,10 @@ import {
   DialogContent,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { useFormModal } from "@/components/forms/FormModalContext";
 
 const HeroSection = () => {
+  const { openEarlyAccess } = useFormModal();
   const [isVideoOpen, setIsVideoOpen] = useState(false);
   const [isVideoLoading, setIsVideoLoading] = useState(true);
   const loadTimerRef = useRef<NodeJS.Timeout | null>(null);
@@ -35,10 +37,6 @@ const HeroSection = () => {
     loadTimerRef.current = setTimeout(() => {
       setIsVideoLoading(false);
     }, 700);
-  };
-
-  const scrollToSection = (id: string) => {
-    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
   };
 
   return (
@@ -77,7 +75,7 @@ const HeroSection = () => {
           <div className="animate-fade-up opacity-0 delay-400 flex flex-col sm:flex-row gap-4 justify-center">
             <Button
               size="xl"
-              onClick={() => scrollToSection("early-access")}
+              onClick={openEarlyAccess}
               className="bg-forest hover:bg-forest/90 text-white font-semibold shadow-elevated border border-lime/30 hover:border-lime transition-all"
             >
               Apply for Early Access

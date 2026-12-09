@@ -2,10 +2,12 @@ import { Mail, MapPin, Linkedin, Instagram, ArrowUpRight, Sparkles, Building2 } 
 import { Link } from "react-router-dom";
 import hexPattern from "@/assets/hex-pattern.png";
 import { Button } from "@/components/ui/button";
-import footerLogo from "@/assets/TCL_Final_Logo.png"
+import footerLogo from "@/assets/TCL_Final_Logo.png";
+import { useFormModal } from "@/components/forms/FormModalContext";
 
 const Footer = () => {
   const currentYear = 2026;
+  const { openEarlyAccess } = useFormModal();
 
   const scrollToSection = (id: string) => {
     const el = document.getElementById(id);
@@ -45,7 +47,7 @@ const Footer = () => {
 
             <Button
               size="lg"
-              onClick={() => scrollToSection("early-access")}
+              onClick={openEarlyAccess}
               className="bg-lime hover:bg-lime/90 text-deep font-bold px-8 shadow-elevated transition-transform hover:-translate-y-0.5 flex-shrink-0"
             >
               Apply for Early Access
